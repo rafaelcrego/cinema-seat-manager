@@ -21,7 +21,7 @@ export function createRoom(): number[][] {
 }
 
 // Tells whether that row and seat exist in the room.
-export function seatExists(room: number[][], row: number, seat: number): boolean {
+export function isValidSeat(room: number[][], row: number, seat: number): boolean {
   if (!Number.isInteger(row) || row < 1 || row > room.length) {
     return false;
   }
@@ -31,7 +31,7 @@ export function seatExists(room: number[][], row: number, seat: number): boolean
 // Finds the available seat closest to a taken one, in the same row.
 // If two are equally close, returns the lower number. Returns 0 if there is none (seats start at 1).
 export function findNearestSeat(room: number[][], row: number, takenSeat: number): number {
-  if (!seatExists(room, row, takenSeat)) {
+  if (!isValidSeat(room, row, takenSeat)) {
     return 0;
   }
   const seats = room[row - 1];
@@ -51,7 +51,7 @@ export function findNearestSeat(room: number[][], row: number, takenSeat: number
 // Reserves a seat if it is available (this changes the room) and returns a message for the staff.
 // If the seat is taken, the message suggests the nearest one in that row.
 export function reserveSeat(room: number[][], row: number, seat: number): string {
-  if (!seatExists(room, row, seat)) {
+  if (!isValidSeat(room, row, seat)) {
     return `Row ${row}, seat ${seat} does not exist. Use rows 1-${room.length} and seats 1-${room[0].length}.`;
   }
 
