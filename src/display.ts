@@ -8,10 +8,10 @@ export function formatRoom(room: number[][]): string {
   }
 
   const lines = [header];
-  for (let row = 0; row < room.length; row++) {
-    let line = `Row ${String(row + 1).padStart(2)}`;
-    for (const seat of room[row]) {
-      line += seat === OCCUPIED ? "  X" : "  L";
+  for (let rowIndex = 0; rowIndex < room.length; rowIndex++) {
+    let line = `Row ${String(rowIndex + 1).padStart(2)}`;
+    for (const seatState of room[rowIndex]) {
+      line += seatState === OCCUPIED ? "  X" : "  L";
     }
     lines.push(line);
   }

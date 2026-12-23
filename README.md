@@ -1,15 +1,17 @@
 # Cinema Seat Manager
 
-A command-line seat map for a cinema room with 8 rows of 10 seats. Staff can see which seats are taken, reserve one, count what is left and find two seats together.
+The seat logic for a cinema room with 8 rows of 10 seats: show the map, reserve a seat, count what is left and find two seats together. It is a console prototype with an automatic demo, so nothing has to be typed.
 
 ## Run it
+
+You need Node 20 or later.
 
 ```bash
 npm install
 npm run console
 ```
 
-It runs four rooms by itself: empty, partly filled, nearly full with only single seats, and full. For each one it prints the map, the count, the first two seats together and the answer to a few reservation requests.
+It runs four rooms by itself: empty, partly filled, nearly full with only single seats, and full. For each one it prints the map, the count and the first two seats together, or says there are none. Then it tries one or more reservations and prints the map again. To try your own, change the `[row, seat]` pairs at the end of `src/main.ts`.
 
 ```text
 === Nearly full room, only single seats ===

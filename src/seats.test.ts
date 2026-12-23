@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { describeAdjacentSeats, formatRoom } from "./display";
+import { describeAdjacentSeats, describeCount, formatRoom } from "./display";
 import { createFullRoom, createPartlyFilledRoom, createScatteredRoom } from "./scenarios";
 import { countSeats, createRoom, findAdjacentSeats, findNearestSeat, reserveSeat } from "./seats";
 
@@ -23,7 +23,10 @@ test("reserving marks only that seat", () => {
 test("a taken seat is not reserved again and another one is suggested", () => {
   const room = createRoom();
   reserveSeat(room, 3, 1);
-  assert.match(reserveSeat(room, 3, 1), /already taken.*seat 2\.$/);
+  assert.equal(
+    reserveSeat(room, 3, 1),
+    "Row 3, seat 1 is already taken. Nearest available in that row: seat 2.",
+  );
   assert.deepEqual(countSeats(room), [1, 79]);
 });
 
@@ -38,7 +41,10 @@ test("the suggestion is the nearest seat, and the lower one in a tie", () => {
 });
 
 test("a full row is reported instead of suggesting a seat", () => {
-  assert.match(reserveSeat(createFullRoom(), 1, 5), /row 1 is full/);
+  assert.equal(
+    reserveSeat(createFullRoom(), 1, 5),
+    "Row 1, seat 5 is already taken, and row 1 is full.",
+  );
 });
 
 test("seats that do not exist are rejected and nothing changes", () => {
@@ -72,4 +78,10 @@ test("the map shows X, L and the row and seat numbers", () => {
   assert.equal(lines.length, 9);
   assert.equal(lines[0], "Seat    1  2  3  4  5  6  7  8  9 10");
   assert.equal(lines[1], "Row  1  L  X  L  L  L  L  L  L  L  L");
+});
+
+test("the messages say the right numbers in the right order", () => {
+  const room = createPartlyFilledRoom();
+  assert.equal(describeCount(room), "Occupied: 18. Available: 62.");
+  assert.equal(describeAdjacentSeats(room), "Two adjacent seats: row 2, seats 5 and 6.");
 });
